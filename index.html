@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البيمارستان النوري — نموذج معماري ثلاثي الأبعاد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="viewport"></div>
+
+    <!-- 2D SVG + HTML Leader Callout Overlay -->
+    <svg id="leader-svg" aria-hidden="true">
+      <circle id="leader-dot" cx="0" cy="0" r="3" />
+      <polyline id="leader-line" points="" />
+    </svg>
+    <div id="callout-label" class="hidden" dir="rtl" aria-live="polite">
+      <div id="callout-title"></div>
+      <div id="callout-desc"></div>
+    </div>
+
+    <!-- Minimal Side Panel (Right Side) -->
+    <aside id="panel" aria-label="أدوات التحكم بالعرض المفكك">
+      <div class="panel-header">
+        <div>
+          <h1>البيمارستان النوري</h1>
+          <p class="subtitle">دمشق &middot; 1154 م</p>
+        </div>
+        <button id="toggle-panel" type="button" title="طي اللوحة" aria-label="طي اللوحة">&#x2212;</button>
+      </div>
+
+      <div id="panel-body">
+        <div class="master-control">
+          <div class="slider-row-head">
+            <label for="master-slider" class="master-label">تفكيك جميع الأجزاء</label>
+            <span id="master-value" class="slider-val">0%</span>
+          </div>
+          <input id="master-slider" type="range" min="0" max="100" value="0" step="1" />
+        </div>
+
+        <div class="divider"></div>
+
+        <div id="part-sliders" class="part-sliders"></div>
+
+        <div class="panel-footer">
+          <button id="reset-btn" type="button">إعادة ضبط العرض والنموذج</button>
+          <p class="hint">اسحب للتدوير &middot; مرّر للتكبير &middot; اسحب بالزر الأيمن للتحريك &middot; انقر على أي جزء للتفاصيل</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="js/geometry-helpers.js"></script>
+  <script src="js/bimaristan-model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
